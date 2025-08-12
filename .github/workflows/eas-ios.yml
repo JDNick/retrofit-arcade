@@ -1,0 +1,34 @@
+name: EAS iOS Build
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm i; fi
+
+      - name: Setup Expo/EAS
+        uses: expo/expo-github-action@v8
+        with:
+          expo-version: latest
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: EAS iOS build (production)
+        run: eas build --platform ios --profile production --non-interactive
+
+      # Optional: auto-submit to TestFlight using latest build
+      # - name: Submit to TestFlight
+      #   run: eas submit -p ios --latest --non-interactive
