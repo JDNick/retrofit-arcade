@@ -24,5 +24,8 @@ const config: ExpoConfig = {
       },
     ],
   ],
+  extra: {
+    eas: { projectId: 'd004c466-7721-4153-9a51-ac7b1b7c623c' }
+  }
 };
 export default config;
